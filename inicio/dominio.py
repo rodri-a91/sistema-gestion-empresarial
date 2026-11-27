@@ -1,6 +1,8 @@
-from inicio.domain.impuestos import CalculadorImpuesto
 from dataclasses import dataclass
+
 from inicio.domain.identificadores import validar_cif
+from inicio.domain.impuestos import CalculadorImpuesto
+
 
 @dataclass(frozen=True)
 class LineaFactura:

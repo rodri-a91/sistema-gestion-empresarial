@@ -27,3 +27,16 @@ class AdaptadorCorreo(Notificador):
 
 def avisar(notificador: Notificador, destino: str) -> None:
     notificador.enviar(destino, "Pedido confirmado")
+
+
+class SmsExterno:
+    def __init__(self):
+        pass
+
+
+class AdaptadorSms(Notificador):
+    def __init__(self, servicio: SmsExterno):
+        self.servicio = servicio
+
+    def enviar(self, destino: str, texto: str) -> None:
+        self.servicio.publicar(destino, texto)
